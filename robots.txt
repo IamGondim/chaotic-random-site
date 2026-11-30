@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /boti/updates/
+
+Sitemap: https://chaoticrandom.com/sitemap.xml

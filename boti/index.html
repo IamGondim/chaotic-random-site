@@ -4,7 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Bot.i: learn to code by playing</title>
-  <meta name="description" content="Bot.i is a coding puzzle game for kids: snap blocks together to guide a little robot, from loops and functions to real Python and JavaScript. No ads, no tracking.">
+  <meta name="description" content="Bot.i is a free coding game for kids on Android: snap blocks together to guide a little robot through 145+ puzzle levels, from loops and functions to real Python and JavaScript. No ads, no tracking.">
+  <link rel="canonical" href="https://chaoticrandom.com/boti/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chaotic Random">
   <meta property="og:title" content="Bot.i: learn to code by playing">
@@ -17,6 +18,37 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="icon.png">
   <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">
+  [{
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "name": "Bot.i",
+    "alternateName": "Bot.i: learn to code by playing",
+    "description": "A free coding puzzle game for kids: snap blocks together to guide a little robot, learning loops, functions, IF / ELSE, recursion and real Python and JavaScript.",
+    "url": "https://chaoticrandom.com/boti/",
+    "installUrl": "https://play.google.com/store/apps/details?id=com.chaoticrandom.boti",
+    "image": "https://chaoticrandom.com/boti/icon.png",
+    "screenshot": "https://chaoticrandom.com/boti/video-thumbnail.jpg",
+    "operatingSystem": "ANDROID",
+    "applicationCategory": "EducationalApplication",
+    "applicationSubCategory": "Coding game for kids",
+    "inLanguage": ["en", "pt-BR"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "audience": { "@type": "PeopleAudience", "suggestedMinAge": 6 },
+    "publisher": { "@type": "Organization", "name": "Chaotic Random", "url": "https://chaoticrandom.com/" }
+  }, {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    "name": "Bot.i – Learn to Code by Playing | Free Coding Game for Kids",
+    "description": "Bot.i in under two minutes: block coding, loops, functions, bug hunts, real Python code, rockets, trains, the shop and daily puzzles.",
+    "thumbnailUrl": "https://chaoticrandom.com/boti/video-thumbnail.jpg",
+    "uploadDate": "2026-11-30T08:09:47-08:00",
+    "duration": "PT1M50S",
+    "contentUrl": "https://www.youtube.com/watch?v=flr2IL6x9OA",
+    "embedUrl": "https://www.youtube-nocookie.com/embed/flr2IL6x9OA"
+  }]
+  </script>
 </head>
 <body>
   <main>
@@ -28,8 +60,13 @@
       to guide a little robot to the flag, one step at a time. Each chapter adds a new idea: loops, functions,
       IF / ELSE, recursion, sensors, variables, lists, events and two bots running at once. Every program can
       be seen as real Python or JavaScript, and the last chapters swap the blocks for typed Python.</p>
+    <a class="store" href="https://play.google.com/store/apps/details?id=com.chaoticrandom.boti"><img src="../google-play-badge.png" alt="Get it on Google Play" width="200" height="77"></a>
+    <a class="video" href="https://www.youtube.com/watch?v=flr2IL6x9OA" data-id="flr2IL6x9OA">
+      <img src="video-thumbnail.jpg" alt="Watch Bot.i in action: the trailer (1 min 50 s)" width="1280" height="720" loading="lazy">
+      <span class="play" aria-hidden="true"></span>
+    </a>
     <ul>
-      <li>43 chapters, three daily puzzles and Endless levels made from what you've learned</li>
+      <li>145+ levels in 43 chapters, three daily puzzles and Endless levels made from what you've learned</li>
       <li>A level editor: build your own puzzles, test them, fix them and share them with a code</li>
       <li>Skins, victory dances and secrets to find, all earned by playing</li>
       <li>Completely free: every chapter and puzzle, with nothing to buy</li>
@@ -39,13 +76,27 @@
       de programação para crianças: monte blocos para guiar um robozinho até a bandeira e aprenda laços,
       funções, condições e muito mais, vendo cada programa em Python ou JavaScript de verdade. Totalmente
       gratuito: sem compras, sem anúncios, sem contas, sem rastreamento.</p>
-    <p class="muted">Coming soon to Google Play and the App Store.</p>
+    <p class="muted"><a href="https://play.google.com/store/apps/details?id=com.chaoticrandom.boti">Free on Google Play</a> · Grátis no Google Play.</p>
     <div class="links">
       <a href="privacy.html">Privacy policy</a>
       <a href="privacy.html#pt">Política de privacidade</a>
+      <a href="https://www.youtube.com/@TheChaoticRandom">YouTube</a>
       <a href="mailto:thechaoticrandom+boti@gmail.com?subject=Bot.i">Support</a>
     </div>
     <footer>&copy; 2026 Chaotic Random</footer>
   </main>
+  <script>
+    // Load YouTube only when someone presses play: no YouTube requests or cookies before that.
+    document.querySelectorAll("a.video").forEach(a => a.addEventListener("click", e => {
+      e.preventDefault();
+      const f = document.createElement("iframe");
+      f.src = "https://www.youtube-nocookie.com/embed/" + a.dataset.id + "?autoplay=1&rel=0";
+      f.title = "Bot.i trailer";
+      f.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      f.allowFullscreen = true;
+      a.replaceWith(f);
+      f.className = "video";
+    }));
+  </script>
 </body>
 </html>
