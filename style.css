@@ -62,3 +62,38 @@ a.game {
 a.game img { width: 52px; height: 52px; border-radius: 12px; flex: none; }
 a.game > span { display: flex; flex-direction: column; }
 a.game + a.game { margin-top: 10px; }
+a.store { display: inline-block; margin: 4px 0 0 -12px; }
+a.store img { display: block; width: 200px; height: auto; }
+a.video, iframe.video {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 16px 0;
+  border: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0f1a2b;
+}
+a.video img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a.video .play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 76px;
+  height: 54px;
+  margin: -27px 0 0 -38px;
+  border-radius: 14px;
+  background: rgba(0, 0, 0, 0.7);
+  transition: background 0.15s;
+}
+a.video .play::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 15px;
+  border-style: solid;
+  border-width: 12px 0 12px 20px;
+  border-color: transparent transparent transparent #fff;
+}
+a.video:hover .play, a.video:focus-visible .play { background: #f00; }
